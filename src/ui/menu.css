@@ -143,8 +143,8 @@
 .partner-card.is-locked > img { filter: grayscale(.85); opacity: .5; }
 .partner-card > b { font-size: 12px; overflow-wrap: anywhere; }
 .partner-card > small { font-size: 10px; color: #8f8396; }
-.collection-layout.xiaolong-selected .partner-browser > * { display: none; }
-.collection-layout.xiaolong-selected .partner-browser::before { content: '小龙的赤衣武者造型固定。这里的围裙仅适用于小满。'; display: block; max-width: 32ch; margin: 24px auto; padding: 18px; border-left: 4px solid #b72f3c; background: #f4eeeb; color: #62545a; font-size: 13px; line-height: 1.7; }
+.collection-layout.fixed-outfit .partner-browser > * { display: none; }
+.collection-layout.fixed-outfit .partner-browser::before { content: attr(data-note); display: block; max-width: 32ch; margin: 24px auto; padding: 18px; border-left: 4px solid #b72f3c; background: #f4eeeb; color: #62545a; font-size: 13px; line-height: 1.7; }
 .character-monogram { display: grid; place-items: center; width: 42px; height: 42px; border: 2px solid #e8c5c6; border-radius: 50%; background: #b72f3c; color: #fff; font-weight: 900; }
 .partner-lock { position: absolute; right: 7px; top: 7px; z-index: 1; color: #9e8cae; }
 .apron-swatch { position: absolute; top: 72px; left: calc(50% + 24px); width: 16px; height: 16px; background: var(--apron); border: 2px solid white; border-radius: 50%; }

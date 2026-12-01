@@ -5,9 +5,12 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
+    "studio": "vite --host 127.0.0.1 --open /studio.html",
     "build": "vite build",
     "preview": "vite preview --host 0.0.0.0",
     "test": "node --import ./tests/dom-setup.js --test tests/*.test.js",
+    "studio:spec": "node scripts/studio-spec.mjs",
+    "studio:render": "node scripts/studio-render.mjs",
     "export:role": "node scripts/export-role.mjs"
   },
   "dependencies": {

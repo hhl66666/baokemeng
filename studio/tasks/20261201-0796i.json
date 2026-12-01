@@ -1,0 +1,55 @@
+{
+  "id": "20261201-0796i",
+  "version": 1,
+  "title": "未命名伙伴",
+  "mapId": "morning",
+  "createdAt": "2026-12-01T03:42:08.532Z",
+  "updatedAt": "2026-12-01T03:42:08.532Z",
+  "image": null,
+  "spec": {
+    "version": 1,
+    "id": "studio-draft",
+    "name": "未命名伙伴",
+    "title": "",
+    "startingSkill": "foam",
+    "theme": "classic",
+    "colors": {},
+    "hair": {
+      "style": "ponytail-side",
+      "bangs": "side",
+      "length": 3,
+      "volume": 0,
+      "accessory": "leaf"
+    },
+    "outfit": {
+      "top": "apron",
+      "legs": "pants",
+      "sleeves": "long",
+      "hem": 0,
+      "waist": "none",
+      "emblem": "buttons",
+      "pocket": true
+    },
+    "tool": {
+      "kind": "pitcher",
+      "metal": null
+    },
+    "body": {
+      "head": 0,
+      "torso": 0,
+      "shoulder": 0,
+      "legs": 0
+    },
+    "face": {
+      "eyes": "round",
+      "brows": "thin",
+      "blush": 1,
+      "mouth": "smile"
+    },
+    "fx": {
+      "sparkle": true
+    }
+  },
+  "notes": [],
+  "status": "draft"
+}

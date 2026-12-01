@@ -2,6 +2,7 @@ import { buildSheet, buildShadowTexture } from './sheet.js';
 import { heroFrameList, drawHeroFrame, HERO_CELL } from './heroFrames.js';
 import { enemyFrameList, drawEnemyFrame, enemyCells } from './enemyFrames.js';
 import { hashPalette } from './paint.js';
+import { resolveSpec, specSignature } from '../../data/specs/character.js';
 
 /**
  * 一个 WorldView 持有一份像素库；相同皮肤/怪物类型只生成一次图集。
@@ -20,7 +21,9 @@ export class PixelLibrary {
   }
 
   hero(character, colors = character.colors) {
-    const key = `hero:${character.id}:${hashPalette(colors)}`;
+    // 同一 id 可能来自不同 spec（工坊生成的造型），缓存键必须带上 spec 指纹。
+    const spec = resolveSpec({ ...character, colors: { ...character.colors, ...colors } });
+    const key = `hero:${character.id}:${hashPalette(colors)}:${specSignature(spec)}`;
     return this.get(key, () => buildSheet({
       doc: this.doc,
       key,

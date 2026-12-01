@@ -1,0 +1,152 @@
+{
+  "id": "20261201-ty1y7",
+  "version": 1,
+  "title": "未命名伙伴",
+  "mapId": "morning",
+  "createdAt": "2026-12-01T03:39:43.378Z",
+  "updatedAt": "2026-12-01T03:40:39.313Z",
+  "image": null,
+  "spec": {
+    "version": 1,
+    "id": "studio-draft",
+    "name": "未命名伙伴",
+    "title": "",
+    "startingSkill": "foam",
+    "theme": "classic",
+    "colors": {},
+    "hair": {
+      "style": "ponytail-side",
+      "bangs": "side",
+      "length": 3,
+      "volume": 0,
+      "accessory": "leaf"
+    },
+    "outfit": {
+      "top": "apron",
+      "legs": "pants",
+      "sleeves": "long",
+      "hem": 0,
+      "waist": "none",
+      "emblem": "buttons",
+      "pocket": true
+    },
+    "tool": {
+      "kind": "pitcher",
+      "metal": null
+    },
+    "body": {
+      "head": 0,
+      "torso": 0,
+      "shoulder": 0,
+      "legs": 0
+    },
+    "face": {
+      "eyes": "round",
+      "brows": "thin",
+      "blush": 1,
+      "mouth": "smile"
+    },
+    "fx": {
+      "sparkle": true
+    }
+  },
+  "notes": [
+    {
+      "at": "2026-12-01T03:40:35.475Z",
+      "text": "应用造型预设「高马尾」",
+      "spec": {
+        "version": 1,
+        "id": "studio-draft",
+        "name": "未命名伙伴",
+        "title": "",
+        "startingSkill": "foam",
+        "theme": "classic",
+        "colors": {},
+        "hair": {
+          "style": "ponytail-high",
+          "bangs": "straight",
+          "length": 3,
+          "volume": 0,
+          "accessory": "leaf"
+        },
+        "outfit": {
+          "top": "apron",
+          "legs": "pants",
+          "sleeves": "long",
+          "hem": 0,
+          "waist": "none",
+          "emblem": "buttons",
+          "pocket": true
+        },
+        "tool": {
+          "kind": "pitcher",
+          "metal": null
+        },
+        "body": {
+          "head": 0,
+          "torso": 0,
+          "shoulder": 0,
+          "legs": 0
+        },
+        "face": {
+          "eyes": "round",
+          "brows": "thin",
+          "blush": 1,
+          "mouth": "smile"
+        },
+        "fx": {
+          "sparkle": true
+        }
+      }
+    },
+    {
+      "at": "2026-12-01T03:40:39.313Z",
+      "text": "应用造型预设「侧马尾」",
+      "spec": {
+        "version": 1,
+        "id": "studio-draft",
+        "name": "未命名伙伴",
+        "title": "",
+        "startingSkill": "foam",
+        "theme": "classic",
+        "colors": {},
+        "hair": {
+          "style": "ponytail-side",
+          "bangs": "side",
+          "length": 3,
+          "volume": 0,
+          "accessory": "leaf"
+        },
+        "outfit": {
+          "top": "apron",
+          "legs": "pants",
+          "sleeves": "long",
+          "hem": 0,
+          "waist": "none",
+          "emblem": "buttons",
+          "pocket": true
+        },
+        "tool": {
+          "kind": "pitcher",
+          "metal": null
+        },
+        "body": {
+          "head": 0,
+          "torso": 0,
+          "shoulder": 0,
+          "legs": 0
+        },
+        "face": {
+          "eyes": "round",
+          "brows": "thin",
+          "blush": 1,
+          "mouth": "smile"
+        },
+        "fx": {
+          "sparkle": true
+        }
+      }
+    }
+  ],
+  "status": "awaiting-agent"
+}
