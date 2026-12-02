@@ -29,7 +29,7 @@ const STRIPS = {
   },
   xiaoshuang: {
     down: {
-      walk: { file: 'vibe_images/xiaoshuang-pixel-walk-down_1796226265911_6b34bcb7.png', frames: 4 },
+      walk: { file: 'vibe_images/xiaoshuang-pixel-walk-down-v2b_1796229235992_47c29dcd.png', frames: 4 },
       attack: { file: 'vibe_images/xiaoshuang-pixel-attack-down_1796226429859_610b9842.png', frames: 6 },
     },
     right: {
@@ -38,7 +38,7 @@ const STRIPS = {
     },
     up: {
       walk: { file: 'vibe_images/xiaoshuang-pixel-walk-up_1796226289831_c505d239.png', frames: 6 },
-      attack: { file: 'vibe_images/xiaoshuang-pixel-attack-up_1796226452533_2a71e379.png', frames: 6 },
+      attack: { file: 'vibe_images/xiaoshuang-pixel-attack-up-v2_1796229154440_e47c4234.png', frames: 6 },
     },
   },
   xiaobei: {
