@@ -16,7 +16,7 @@ const STRIPS = {
   xiaoman: {
     down: {
       walk: { file: 'vibe_images/xiaoman-pixel-walk-down-v2_1796225251442_60bd4a94.png', frames: 4 },
-      attack: { file: 'vibe_images/xiaoman-pixel-attack-down_1796225355563_11808451.png', frames: 6 },
+      attack: { file: 'vibe_images/xiaoman-pixel-attack-down-v3b_1796228938225_17ff30b3.png', frames: 6 },
     },
     right: {
       walk: { file: 'vibe_images/xiaoman-pixel-walk-right-v2_1796225085245_3ade331e.png', frames: 6 },
@@ -34,7 +34,7 @@ const STRIPS = {
     },
     right: {
       walk: { file: 'vibe_images/xiaoshuang-pixel-walk-right_1796226220900_03c77552.png', frames: 6 },
-      attack: { file: 'vibe_images/xiaoshuang-pixel-attack-right_1796226311916_b568b0d4.png', frames: 6 },
+      attack: { file: 'vibe_images/xiaoshuang-pixel-attack-right-v2_1796229097742_d8e6d8ac.png', frames: 6 },
     },
     up: {
       walk: { file: 'vibe_images/xiaoshuang-pixel-walk-up_1796226289831_c505d239.png', frames: 6 },
@@ -48,7 +48,7 @@ const STRIPS = {
     },
     right: {
       walk: { file: 'vibe_images/xiaobei-pixel-walk-right-v2_1796226832592_c48f476a.png', frames: 6 },
-      attack: { file: 'vibe_images/xiaobei-pixel-attack-right-v2_1796226978038_89f6b77f.png', frames: 6 },
+      attack: { file: 'vibe_images/xiaobei-pixel-attack-right-v4_1796229045187_0ff2cfdf.png', frames: 6 },
     },
     up: {
       walk: { file: 'vibe_images/xiaobei-pixel-walk-up-v2_1796226854315_2c630604.png', frames: 6 },
@@ -328,6 +328,27 @@ function median(values) {
   return sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
 }
 
+/**
+ * 人体身高：从脚底往上找第一行“足够宽”的像素作为头顶，忽略细长的举起道具（环、刷杆）。
+ * AI 各动作条绘制比例不一致，直接用包围盒会把举道具的帧当成更高，导致人物被缩得忽大忽小。
+ */
+function bodyHeightOf(frame) {
+  const { width, pixels } = frame.source;
+  const { x0, x1, y0, y1 } = frame.box;
+  const counts = [];
+  let maxW = 0;
+  for (let y = y0; y <= y1; y++) {
+    let count = 0;
+    for (let x = x0; x <= x1; x++) if (pixels[(y * width + x) * 4 + 3] > 16) count++;
+    counts.push(count);
+    if (count > maxW) maxW = count;
+  }
+  const threshold = Math.max(8, maxW * 0.35);
+  let top = -1;
+  for (let i = 0; i < counts.length; i++) if (counts[i] >= threshold) { top = i; break; }
+  return top < 0 ? frame.box.height : counts.length - top;
+}
+
 function paintCell(atlas, atlasW, cellX, cellY, image) {
   const left = cellX + Math.floor((CELL.width - image.width) / 2);
   const top = cellY + CELL.height - CONTENT.bottom - image.height;
@@ -362,15 +383,18 @@ function build(id, strips) {
       decoded[dir][action] = loadStrip(strips[dir][action]);
     }
   }
-  // 同一方向的行走/攻击/待机共用缩放，身高按行走帧中位数统一，避免换方向忽大忽小。
+  // 行走与攻击分别归一：AI 各动作条绘制比例不同（尤其下向攻击整条画小），
+  // 各行按人体身高中位数统一到 BODY_HEIGHT，切动作时体型不跳变。
   const scales = {};
   for (const dir of DIRS) {
-    const walk = decoded[dir].walk;
-    const all = [...walk, ...decoded[dir].attack];
-    const body = median(walk.map(frame => frame.box.height));
-    const maxH = Math.max(...all.map(frame => frame.box.height));
-    const maxW = Math.max(...all.map(frame => frame.box.width));
-    scales[dir] = Math.min(BODY_HEIGHT / body, CONTENT.height / maxH, CONTENT.width / maxW);
+    scales[dir] = {};
+    for (const action of ['walk', 'attack']) {
+      const row = decoded[dir][action];
+      const body = median(row.map(bodyHeightOf));
+      const maxH = Math.max(...row.map(frame => frame.box.height));
+      const maxW = Math.max(...row.map(frame => frame.box.width));
+      scales[dir][action] = Math.min(BODY_HEIGHT / body, CONTENT.height / maxH, CONTENT.width / maxW);
+    }
   }
   const atlasW = GUTTER + COLUMNS * (CELL.width + GUTTER);
   const atlasH = GUTTER + DIRS.length * ACTIONS.length * (CELL.height + GUTTER);
@@ -378,7 +402,6 @@ function build(id, strips) {
   const counts = { idle: ACTION_COLUMNS.idle, walk: {}, attack: ACTION_COLUMNS.attack };
   for (let dirIndex = 0; dirIndex < DIRS.length; dirIndex++) {
     const dir = DIRS[dirIndex];
-    const scale = scales[dir];
     for (let actionIndex = 0; actionIndex < ACTIONS.length; actionIndex++) {
       const action = ACTIONS[actionIndex];
       const row = dirIndex * ACTIONS.length + actionIndex;
@@ -387,12 +410,12 @@ function build(id, strips) {
       if (action === 'idle') {
         const guard = decoded[dir].attack.at(-1);
         // 收招帧在原条里画得偏小，按行走帧的输出身高单独归一到同一体型。
-        const target = median(decoded[dir].walk.map(frame => frame.box.height * scale));
-        const idleScale = Math.min(target / guard.box.height, CONTENT.height / guard.box.height, CONTENT.width / guard.box.width);
+        const target = median(decoded[dir].walk.map(frame => bodyHeightOf(frame) * scales[dir].walk));
+        const idleScale = Math.min(target / bodyHeightOf(guard), CONTENT.height / guard.box.height, CONTENT.width / guard.box.width);
         frames = [resize(guard.source.pixels, guard.source.width, guard.source.height, guard.box, idleScale)];
         frames.push(shiftUp(frames[0]));
       } else {
-        frames = decoded[dir][action].map(frame => resize(frame.source.pixels, frame.source.width, frame.source.height, frame.box, scale));
+        frames = decoded[dir][action].map(frame => resize(frame.source.pixels, frame.source.width, frame.source.height, frame.box, scales[dir][action]));
         if (action === 'walk') counts.walk[dir] = frames.length;
       }
       frames.forEach((frame, index) => {
