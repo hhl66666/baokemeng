@@ -81,7 +81,7 @@ export function buildShadowTexture(doc = document) {
   painter.ellipse(8, 8, 5, 2, '#000000', 0.55);
   const texture = pixelTexture(canvas);
   const material = new THREE.MeshBasicMaterial({
-    map: texture, transparent: true, depthWrite: false, toneMapped: false, opacity: 0.9,
+    map: texture, transparent: true, depthWrite: false, toneMapped: false, opacity: 0.55,
   });
   return { texture, material, dispose() { texture.dispose(); material.dispose(); } };
 }

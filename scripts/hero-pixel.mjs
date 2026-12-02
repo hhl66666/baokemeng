@@ -27,6 +27,48 @@ const STRIPS = {
       attack: { file: 'vibe_images/xiaoman-pixel-attack-up_1796225388187_674a5cf5.png', frames: 6 },
     },
   },
+  xiaoshuang: {
+    down: {
+      walk: { file: 'vibe_images/xiaoshuang-pixel-walk-down_1796226265911_6b34bcb7.png', frames: 4 },
+      attack: { file: 'vibe_images/xiaoshuang-pixel-attack-down_1796226429859_610b9842.png', frames: 6 },
+    },
+    right: {
+      walk: { file: 'vibe_images/xiaoshuang-pixel-walk-right_1796226220900_03c77552.png', frames: 6 },
+      attack: { file: 'vibe_images/xiaoshuang-pixel-attack-right_1796226311916_b568b0d4.png', frames: 6 },
+    },
+    up: {
+      walk: { file: 'vibe_images/xiaoshuang-pixel-walk-up_1796226289831_c505d239.png', frames: 6 },
+      attack: { file: 'vibe_images/xiaoshuang-pixel-attack-up_1796226452533_2a71e379.png', frames: 6 },
+    },
+  },
+  xiaobei: {
+    down: {
+      walk: { file: 'vibe_images/xiaobei-pixel-walk-down-v2_1796226807637_e8e4e58f.png', frames: 4 },
+      attack: { file: 'vibe_images/xiaobei-pixel-attack-down_1796226896499_a50d4b44.png', frames: 6 },
+    },
+    right: {
+      walk: { file: 'vibe_images/xiaobei-pixel-walk-right-v2_1796226832592_c48f476a.png', frames: 6 },
+      attack: { file: 'vibe_images/xiaobei-pixel-attack-right-v2_1796226978038_89f6b77f.png', frames: 6 },
+    },
+    up: {
+      walk: { file: 'vibe_images/xiaobei-pixel-walk-up-v2_1796226854315_2c630604.png', frames: 6 },
+      attack: { file: 'vibe_images/xiaobei-pixel-attack-up-v2_1796226999192_015a43a6.png', frames: 6 },
+    },
+  },
+  xiaolong: {
+    down: {
+      walk: { file: 'vibe_images/xiaolong-pixel-walk-down_1796227166175_ea7d7325.png', frames: 4 },
+      attack: { file: 'vibe_images/xiaolong-pixel-attack-down_1796227270159_e33d807f.png', frames: 6 },
+    },
+    right: {
+      walk: { file: 'vibe_images/xiaolong-pixel-walk-right_1796227187158_5f7ae927.png', frames: 6 },
+      attack: { file: 'vibe_images/xiaolong-pixel-attack-right-v2_1796227368604_802a88bb.png', frames: 6 },
+    },
+    up: {
+      walk: { file: 'vibe_images/xiaolong-pixel-walk-up_1796227217380_5bccf62a.png', frames: 6 },
+      attack: { file: 'vibe_images/xiaolong-pixel-attack-up_1796227311672_71bd2c37.png', frames: 6 },
+    },
+  },
 };
 
 function isBackdrop(r, g, b) {
@@ -124,6 +166,80 @@ function trimGround(alpha, width, frame) {
   }
 }
 
+/** AI 常在脚下画浅灰椭圆投影：贴底几行里剔除低饱和灰色像素（靴子、描边和白衣不受影响）。 */
+function trimShadow(alpha, pixels, width, frame) {
+  let changed = false;
+  for (let y = Math.max(0, frame.box.y1 - 7); y <= frame.box.y1; y++) {
+    for (let x = frame.box.x0; x <= frame.box.x1; x++) {
+      if (alpha[y * width + x] <= 16) continue;
+      const i = (y * width + x) * 4;
+      const r = pixels[i], g = pixels[i + 1], b = pixels[i + 2];
+      const spread = Math.max(r, g, b) - Math.min(r, g, b);
+      if (spread < 26 && r > 70 && r < 215) {
+        alpha[y * width + x] = 0;
+        changed = true;
+      }
+    }
+  }
+  if (changed) {
+    frame.box = bounds(alpha, width, frame.box.x0, frame.box.x1, 0, frame.box.y1);
+  }
+}
+
+/** 切分相邻动作帧时可能把邻帧的圆环边缘带进来：剔除与主体断开的微小碎片。 */
+function pruneSpecks(alpha, width, frame) {
+  const x0 = frame.box.x0, x1 = frame.box.x1, y1 = frame.box.y1;
+  const w = x1 - x0 + 1;
+  const seen = new Uint8Array(w * (y1 + 1));
+  const components = [];
+  for (let y = 0; y <= y1; y++) {
+    for (let x = x0; x <= x1; x++) {
+      if (alpha[y * width + x] <= 16 || seen[y * w + (x - x0)]) continue;
+      const first = y * w + (x - x0);
+      const cells = [first];
+      seen[first] = 1;
+      let area = 0;
+      while (cells.length) {
+        const index = cells.pop();
+        const cy = Math.floor(index / w);
+        const cx = x0 + (index % w);
+        area++;
+        for (const [nx, ny] of [[cx - 1, cy], [cx + 1, cy], [cx, cy - 1], [cx, cy + 1]]) {
+          if (nx < x0 || nx > x1 || ny < 0 || ny > y1) continue;
+          const key = ny * w + (nx - x0);
+          if (seen[key] || alpha[ny * width + nx] <= 16) continue;
+          seen[key] = 1;
+          cells.push(key);
+        }
+      }
+      components.push({ area, first });
+    }
+  }
+  if (components.length < 2) return;
+  const largest = Math.max(...components.map(part => part.area));
+  const keepThreshold = Math.max(60, largest * 0.05);
+  for (const part of components) {
+    if (part.area >= keepThreshold) continue;
+    const stack = [part.first];
+    const mask = new Uint8Array(w * (y1 + 1));
+    mask[part.first] = 1;
+    while (stack.length) {
+      const index = stack.pop();
+      const cy = Math.floor(index / w);
+      const cx = x0 + (index % w);
+      alpha[cy * width + cx] = 0;
+      for (const [nx, ny] of [[cx - 1, cy], [cx + 1, cy], [cx, cy - 1], [cx, cy + 1]]) {
+        if (nx < x0 || nx > x1 || ny < 0 || ny > y1) continue;
+        const key = ny * w + (nx - x0);
+        if (mask[key] || alpha[ny * width + nx] <= 16) continue;
+        mask[key] = 1;
+        stack.push(key);
+      }
+    }
+  }
+  frame.box = bounds(alpha, width, frame.box.x0, frame.box.x1, 0, frame.box.y1);
+}
+
 function bounds(alpha, width, x0, x1, y0, y1) {
   let bx0 = x1, bx1 = x0, by0 = y1, by1 = y0;
   for (let y = y0; y <= y1; y++) {
@@ -191,6 +307,8 @@ function loadStrip(spec) {
   const frames = bands.map(([x0, x1]) => {
     const frame = { box: bounds(alpha, width, x0, x1, 0, height - 1) };
     trimGround(alpha, width, frame);
+    trimShadow(alpha, data, width, frame);
+    pruneSpecks(alpha, width, frame);
     return frame;
   });
   const keyed = new Uint8ClampedArray(data.length);

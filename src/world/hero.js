@@ -13,8 +13,8 @@ export function createHero(character = DEFAULT_CHARACTER, colors = character.col
     sheet,
     height: 2.25,
     shadow: pixels.shadow(),
-    shadowWidth: 1.0,
-    shadowDepth: 0.42,
+    shadowWidth: 0.55,
+    shadowDepth: 0.55,
   });
   const root = unit.root;
   root.name = character.id;

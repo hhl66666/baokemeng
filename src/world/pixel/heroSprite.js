@@ -13,6 +13,9 @@ const ACTIONS = ['idle', 'walk', 'attack'];
 
 const SOURCES = {
   xiaoman: new URL('../../image/hero/xiaoman-pixel.png', import.meta.url).href,
+  xiaoshuang: new URL('../../image/hero/xiaoshuang-pixel.png', import.meta.url).href,
+  xiaobei: new URL('../../image/hero/xiaobei-pixel.png', import.meta.url).href,
+  xiaolong: new URL('../../image/hero/xiaolong-pixel.png', import.meta.url).href,
 };
 
 export function hasHeroSprite(id) {

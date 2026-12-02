@@ -9,7 +9,6 @@ import { HeroAnimator } from '../src/world/animation.js';
 import { directionFor } from '../src/world/billboard.js';
 import { PixelLibrary } from '../src/world/pixel/library.js';
 import { HERO_CELL } from '../src/world/pixel/heroFrames.js';
-import { HERO_ART_CELL } from '../src/world/pixel/heroArt.js';
 import { HERO_SPRITE_CELL, HERO_SPRITE_COUNTS } from '../src/world/pixel/heroSprite.js';
 import { ENEMY_CELLS } from '../src/world/pixel/enemyFrames.js';
 import { buildTerrainTexture } from '../src/world/pixel/sheet.js';
@@ -62,6 +61,14 @@ test('hero sprite atlases pack multi-frame pixel actions with nearest sampling',
   assert.equal(left.u1, right.u0);
   assert.equal(left.v0, right.v0);
   assert.equal(left.v1, right.v1);
+  const shuang = library.hero(CHARACTERS.xiaoshuang);
+  assert.equal(shuang.sprite, true);
+  assert.deepEqual(shuang.counts, HERO_SPRITE_COUNTS);
+  assert.equal(shuang.frames.size, 54);
+  const bei = library.hero(CHARACTERS.xiaobei);
+  assert.equal(bei.sprite, true);
+  assert.deepEqual(bei.counts, HERO_SPRITE_COUNTS);
+  assert.equal(bei.frames.size, 54);
   library.dispose();
 });
 
@@ -162,12 +169,13 @@ test('billboard turns its plane toward the camera and picks direction buckets', 
   hero.userData.dispose();
 });
 
-test('hero uses the requested character name and a shared art material', () => {
+test('hero uses the requested character name and a shared sprite material', () => {
   const library = new PixelLibrary(document);
   const hero = createHero(CHARACTERS.xiaolong, CHARACTERS.xiaolong.colors, { library });
   assert.equal(hero.name, 'xiaolong');
-  assert.equal(hero.userData.sheet.art, true);
-  assert.equal(hero.userData.sheet.cellW, HERO_ART_CELL.width);
+  assert.equal(hero.userData.sheet.sprite, true);
+  assert.equal(hero.userData.sheet.cellW, HERO_SPRITE_CELL.width);
+  assert.deepEqual(hero.userData.sheet.counts, HERO_SPRITE_COUNTS);
   assert.equal(hero.userData.billboard.plane.material, hero.userData.sheet.material);
   assert.equal(hero.userData.shadow.material.transparent, true);
   assert.equal(hero.userData.shadow.material.depthWrite, false);
