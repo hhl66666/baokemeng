@@ -1,0 +1,196 @@
+{
+  "taskId": "20261201-0796i",
+  "version": 1,
+  "at": "2026-12-02T14:50:13.618Z",
+  "author": "agent",
+  "summary": "按上传的参考图《xiaom.png》覆盖小满：蓬松棕色波波头 + 奶油挑染 + 叶子发饰；奶油色衬衫、墨绿围裙（蕾丝边/口袋/金扣）、深绿裤、棕色短靴；奶缸武器、琥珀色眼睛、圆润脸颊与微笑。定位 输出/平衡，起始技能 奶泡弧弹（foam）。",
+  "spec": {
+    "version": 1,
+    "id": "xiaoman",
+    "name": "小满",
+    "title": "奶泡咖啡师",
+    "startingSkill": "foam",
+    "theme": "classic",
+    "colors": {
+      "skin": "#f6d3b8",
+      "hair": "#6b4534",
+      "fringe": "#7a5138",
+      "highlight": "#f2e6c8",
+      "shirt": "#f7ecd9",
+      "pants": "#2f4a3e",
+      "apron": "#2e6b4a",
+      "pocket": "#6f9a77",
+      "shoes": "#8a5a38",
+      "trim": "#f2e6cf",
+      "gold": "#d8a84e",
+      "black": "#3a2a20",
+      "iris": "#a97436",
+      "pupil": "#4a3018",
+      "brow": "#6a4630",
+      "blush": "#f0ab96",
+      "mouth": "#a05c50"
+    },
+    "hair": {
+      "style": "bob",
+      "bangs": "messy",
+      "length": 1,
+      "volume": 2,
+      "accessory": "leaf"
+    },
+    "outfit": {
+      "top": "apron",
+      "legs": "pants",
+      "sleeves": "short",
+      "hem": 0,
+      "waist": "none",
+      "emblem": "buttons",
+      "pocket": true
+    },
+    "tool": {
+      "kind": "pitcher",
+      "metal": "#efe8d8"
+    },
+    "body": {
+      "head": 0,
+      "torso": 0,
+      "shoulder": 0,
+      "legs": 0
+    },
+    "face": {
+      "eyes": "round",
+      "brows": "thin",
+      "blush": 1,
+      "mouth": "smile"
+    },
+    "fx": {
+      "sparkle": true
+    }
+  },
+  "diff": [
+    {
+      "path": "colors.skin",
+      "from": "#d4cec7",
+      "to": "#f6d3b8"
+    },
+    {
+      "path": "colors.hair",
+      "from": "#9e5747",
+      "to": "#6b4534"
+    },
+    {
+      "path": "colors.shirt",
+      "from": "#fdf8f0",
+      "to": "#f7ecd9"
+    },
+    {
+      "path": "colors.pants",
+      "from": "#f5ca9c",
+      "to": "#2f4a3e"
+    },
+    {
+      "path": "colors.apron",
+      "from": "#f5ca9c",
+      "to": "#2e6b4a"
+    },
+    {
+      "path": "hair.style",
+      "from": "ponytail-side",
+      "to": "bob"
+    },
+    {
+      "path": "hair.bangs",
+      "from": "side",
+      "to": "messy"
+    },
+    {
+      "path": "hair.volume",
+      "from": 0,
+      "to": 2
+    },
+    {
+      "path": "outfit.sleeves",
+      "from": "long",
+      "to": "short"
+    },
+    {
+      "path": "outfit.hem",
+      "from": 2,
+      "to": 0
+    },
+    {
+      "path": "tool.metal",
+      "from": null,
+      "to": "#efe8d8"
+    },
+    {
+      "path": "body.legs",
+      "from": 4,
+      "to": 0
+    },
+    {
+      "path": "face.blush",
+      "from": 2,
+      "to": 1
+    },
+    {
+      "path": "colors.fringe",
+      "from": null,
+      "to": "#7a5138"
+    },
+    {
+      "path": "colors.highlight",
+      "from": null,
+      "to": "#f2e6c8"
+    },
+    {
+      "path": "colors.pocket",
+      "from": null,
+      "to": "#6f9a77"
+    },
+    {
+      "path": "colors.shoes",
+      "from": null,
+      "to": "#8a5a38"
+    },
+    {
+      "path": "colors.trim",
+      "from": null,
+      "to": "#f2e6cf"
+    },
+    {
+      "path": "colors.gold",
+      "from": null,
+      "to": "#d8a84e"
+    },
+    {
+      "path": "colors.black",
+      "from": null,
+      "to": "#3a2a20"
+    },
+    {
+      "path": "colors.iris",
+      "from": null,
+      "to": "#a97436"
+    },
+    {
+      "path": "colors.pupil",
+      "from": null,
+      "to": "#4a3018"
+    },
+    {
+      "path": "colors.brow",
+      "from": null,
+      "to": "#6a4630"
+    },
+    {
+      "path": "colors.blush",
+      "from": null,
+      "to": "#f0ab96"
+    },
+    {
+      "path": "colors.mouth",
+      "from": null,
+      "to": "#a05c50"
+    }
+  ]
+}

@@ -45,7 +45,15 @@ export function createBillboard({ sheet, height, shadow, shadowWidth, shadowDept
 
   function applyFrame() {
     const frames = sheet.frames;
-    const frame = frames.get(`${direction}:${action}:${frameIndex}`)
+    const counts = sheet.counts;
+    let limit = 0;
+    if (counts) {
+      if (action === 'walk') limit = counts.walk?.[direction] ?? counts.walk?.right ?? 0;
+      else if (action === 'attack') limit = counts.attack ?? 0;
+      else limit = counts.idle ?? 0;
+    }
+    const index = limit ? Math.min(frameIndex, limit - 1) : frameIndex;
+    const frame = frames.get(`${direction}:${action}:${index}`)
       ?? frames.get(`${direction}:${action}:0`)
       ?? frames.get(`${direction}:idle:0`)
       ?? frames.values().next().value;

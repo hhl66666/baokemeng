@@ -18,6 +18,11 @@ export class HeroAnimator {
   constructor(hero) {
     this.hero = hero;
     this.billboard = hero.userData.billboard;
+    // 高清立绘（单方向一张）与多帧像素图集都需要程序化身体位移补足。
+    const sheet = hero.userData.sheet;
+    this.art = sheet?.art === true;
+    this.sprite = sheet?.sprite === true;
+    this.counts = sheet?.counts ?? null;
     this.reset();
   }
 
@@ -29,8 +34,38 @@ export class HeroAnimator {
     this.action = 'idle';
     this.frame = 0;
     this.hero.rotation.set(0, 0, 0);
+    this.poseBody();
     this.billboard?.setPose('idle', 0);
     this.update({ player: { invulnerable: 0 } }, { x: 0, z: 0, moving: false }, 0);
+  }
+
+  poseBody() {
+    const body = this.billboard?.body;
+    const plane = this.billboard?.plane;
+    if (!body || !plane) return;
+    let bob = 0, sway = 0, lean = 0, squash = 1;
+    if (this.art || this.sprite) {
+      const light = this.sprite ? 0.45 : 1;
+      if (this.action === 'walk') {
+        const step = Math.sin(this.gait * 0.8);
+        bob = Math.abs(step) * 0.045 * light;
+        sway = step * 0.035 * light;
+        lean = 0.03 * light;
+      } else if (this.action === 'attack' && this.cast) {
+        const progress = Math.min(1, this.cast.elapsed / this.cast.duration);
+        const pulse = Math.sin(Math.PI * progress);
+        bob = pulse * 0.012 * light;
+        lean = pulse * 0.07 * (this.sprite ? 0.65 : 1);
+        squash = 1 - pulse * 0.03 * light;
+      } else {
+        bob = Math.sin(this.time * 2.1) * 0.012 * light;
+        sway = Math.sin(this.time * 1.7) * 0.01 * light;
+      }
+    }
+    body.position.y = bob;
+    body.rotation.z = sway;
+    body.scale.set(1, squash, 1);
+    plane.rotation.x = lean;
   }
 
   attack(skill, origin, target) {
@@ -54,13 +89,21 @@ export class HeroAnimator {
     const yaw = this.cast ? this.cast.yaw : moveYaw;
     this.hero.rotation.y = turn(this.hero.rotation.y, yaw, this.cast ? 17 : 12, dt);
     let action = this.speed > 0.16 ? 'walk' : 'idle';
-    let frame = action === 'walk' ? Math.floor(this.gait * 0.7) % 4 : Math.floor(this.time * 3) % 2;
+    const walkCounts = this.counts?.walk;
+    const walkCount = walkCounts?.[this.billboard?.direction ?? 'down'] ?? walkCounts?.right ?? 4;
+    const idleCount = this.counts?.idle ?? 2;
+    const attackCount = this.counts?.attack ?? 4;
+    let frame = action === 'walk'
+      ? Math.floor(this.gait * 0.85) % walkCount
+      : Math.floor(this.time * 2.8) % idleCount;
     if (this.cast) {
       action = 'attack';
-      frame = Math.min(3, Math.floor((this.cast.elapsed / this.cast.duration) * 4));
+      const progress = Math.min(1, this.cast.elapsed / this.cast.duration);
+      frame = Math.min(attackCount - 1, Math.floor(progress * attackCount));
     }
     this.action = action;
     this.frame = frame;
     this.billboard?.setPose(action, frame);
+    this.poseBody();
   }
 }

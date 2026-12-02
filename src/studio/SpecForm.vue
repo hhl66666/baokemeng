@@ -20,12 +20,12 @@ const LABELS = {
   'face.eyes': '眼睛', 'face.brows': '眉', 'face.mouth': '嘴', 'face.blush': '腮红',
 };
 const CN = {
-  short: '短', bob: '波波头', 'ponytail-side': '侧马尾', 'ponytail-high': '高马尾', 'twin-tails': '双马尾', 'long-loose': '长直发', bun: '丸子头',
+  short: '短', bob: '波波头', 'ponytail-side': '侧马尾', 'ponytail-high': '高马尾', 'twin-tails': '双马尾', 'long-loose': '长直发', bun: '丸子头', 'curly-side': '卷马尾',
   side: '斜', straight: '齐', messy: '碎', parted: '中分', none: '无',
-  leaf: '叶子', ribbon: '蝴蝶结', ring: '发环', flower: '花', headband: '发箍',
+  leaf: '叶子', ribbon: '蝴蝶结', ring: '发环', flower: '花', headband: '发箍', snowflake: '雪花',
   apron: '围裙', shirt: '衬衫', vest: '马甲', jacket: '外套', dress: '连衣裙',
   pants: '长裤', skirt: '短裙', shorts: '短裤', long: '长袖', belt: '腰带', sash: '腰带结',
-  badge: '徽章', star: '星', buttons: '纽扣', pitcher: '奶缸', cup: '咖啡杯', tray: '托盘', whisk: '搅拌棒', book: '本子',
+  badge: '徽章', star: '星', buttons: '纽扣', pitcher: '奶缸', cup: '咖啡杯', tray: '托盘', whisk: '搅拌棒', book: '本子', shaker: '双头摇壶', brush: '焦糖画笔',
   round: '圆眼', narrow: '细眼', happy: '笑眼', sharp: '锐利', thin: '细眉', thick: '粗眉', smile: '微笑', neutral: '平嘴', open: '张口',
   classic: '经典', warrior: '武者',
 };

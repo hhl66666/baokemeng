@@ -1,38 +1,56 @@
 {
   "id": "20261201-ty1y7",
   "version": 1,
-  "title": "未命名伙伴",
+  "title": "小霜 · 冰饮调配师",
   "mapId": "morning",
   "createdAt": "2026-12-01T03:39:43.378Z",
-  "updatedAt": "2026-12-01T03:40:39.313Z",
+  "updatedAt": "2026-12-02T14:48:35.691Z",
   "image": null,
   "spec": {
     "version": 1,
-    "id": "studio-draft",
-    "name": "未命名伙伴",
-    "title": "",
-    "startingSkill": "foam",
+    "id": "xiaoshuang",
+    "name": "小霜",
+    "title": "冰饮调配师",
+    "startingSkill": "ice",
     "theme": "classic",
-    "colors": {},
+    "colors": {
+      "skin": "#f9dcd0",
+      "hair": "#a7bbea",
+      "fringe": "#bccdf5",
+      "highlight": "#eef4ff",
+      "shirt": "#f4f7ff",
+      "pants": "#e8eefb",
+      "apron": "#4d6bc0",
+      "pocket": "#dfe8fa",
+      "shoes": "#2e3f6e",
+      "trim": "#eef3ff",
+      "gold": "#dfe8fa",
+      "black": "#1f2b4a",
+      "iris": "#3f79d8",
+      "pupil": "#1e3f88",
+      "brow": "#6c7fae",
+      "blush": "#f3b2b8",
+      "mouth": "#a35a68"
+    },
     "hair": {
       "style": "ponytail-side",
-      "bangs": "side",
+      "bangs": "straight",
       "length": 3,
-      "volume": 0,
-      "accessory": "leaf"
+      "volume": 2,
+      "accessory": "snowflake"
     },
     "outfit": {
       "top": "apron",
       "legs": "pants",
-      "sleeves": "long",
-      "hem": 0,
+      "sleeves": "short",
+      "hem": 2,
       "waist": "none",
       "emblem": "buttons",
       "pocket": true
     },
     "tool": {
-      "kind": "pitcher",
-      "metal": null
+      "kind": "shaker",
+      "metal": "#cfd9ea"
     },
     "body": {
       "head": 0,
@@ -148,5 +166,5 @@
       }
     }
   ],
-  "status": "awaiting-agent"
+  "status": "ready"
 }

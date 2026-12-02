@@ -38,19 +38,27 @@ export class Screens {
     const sourceFor = (kind, id) => Object.values(MAPS).find(map => map.reward[kind] === id)?.name;
     const refresh = changes => this.menu({ ...selection, ...changes }, previewSkin, view);
     game.world.configure(selection.mapId, previewSkin, selection.characterId);
+    const character = CHARACTERS[selection.characterId];
     this.show({
       kind: 'menu', view, selection, previewSkin, profile, canContinue,
-      characters: Object.values(CHARACTERS), character: CHARACTERS[selection.characterId],
+      characters: Object.values(CHARACTERS), character,
       navigate: next => this.menu(selection, previewSkin, next),
       map: MAPS[selection.mapId], skin: SKINS[previewSkin],
-      stores: Object.values(MAPS), skins: Object.values(SKINS), skills: Object.entries(SKILLS).filter(([id]) => id !== 'foam'),
+      stores: Object.values(MAPS), skins: Object.values(SKINS), skills: Object.entries(SKILLS).filter(([id]) => id !== character.startingSkill),
       SKINS, SKILLS, FRAGMENTS, sourceFor,
       valid: validateLoadout(selection, profile),
       skinUnlocked: id => skinUnlocked(profile, id),
       skillUnlocked: id => skillUnlocked(profile, id),
-      evolutions: ['snow', 'pulse'].map(id => ({ name: EVOLUTIONS[id].name, reachable: EVOLUTIONS[id].pair.every(skill => skill === 'foam' || selection.skillPool.includes(skill)) })),
+      evolutions: ['snow', 'pulse'].map(id => ({ name: EVOLUTIONS[id].name, reachable: EVOLUTIONS[id].pair.every(skill => skill === character.startingSkill || selection.skillPool.includes(skill)) })),
       selectStore: mapId => refresh({ mapId }),
-      selectCharacter: id => { if (CHARACTERS[id]) refresh({ characterId: id }); },
+      selectCharacter: id => {
+        const next = CHARACTERS[id];
+        if (!next) return;
+        const from = character.startingSkill;
+        const pool = selection.skillPool.filter(skill => skill !== next.startingSkill);
+        if (from !== next.startingSkill && !pool.includes(from) && pool.length < 5) pool.unshift(from);
+        refresh({ characterId: id, skillPool: pool.slice(0, 5) });
+      },
       previewSkinAction: id => this.menu(selection, id, view),
       preview: canvas => game.world.preview(canvas, selection.mapId, previewSkin, selection.characterId),
       selectSkill: (id, checked) => refresh({ skillPool: checked ? [...new Set([...selection.skillPool, id])] : selection.skillPool.filter(skill => skill !== id) }),

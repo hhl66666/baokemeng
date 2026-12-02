@@ -28,12 +28,13 @@ export function skillUnlocked(profile, id) {
   return BASE_SKILLS.includes(id) || (REWARD_SKILLS.includes(id) && profile.skillFragments[id] >= FRAGMENTS.skillRequired);
 }
 export function validateLoadout(loadout, profile) {
+  const startingSkill = (loadout && CHARACTERS[loadout.characterId]?.startingSkill) ?? DEFAULT_CHARACTER.startingSkill;
   return !!(loadout && typeof loadout.mapId === 'string' && typeof loadout.skinId === 'string' &&
     typeof loadout.characterId === 'string' && Object.hasOwn(CHARACTERS, loadout.characterId) &&
     Object.hasOwn(MAPS, loadout.mapId) && skinUnlocked(profile, loadout.skinId) &&
     Array.isArray(loadout.skillPool) && loadout.skillPool.length === 5 && new Set(loadout.skillPool).size === 5 &&
     loadout.skillPool.every(id => typeof id === 'string' && Object.hasOwn(SKILLS, id) &&
-      id !== DEFAULT_CHARACTER.startingSkill && skillUnlocked(profile, id)));
+      id !== startingSkill && skillUnlocked(profile, id)));
 }
 
 /** 碎片与结算记录一起入账；旧局不补发新增奖励。 */

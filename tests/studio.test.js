@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { PassThrough } from 'node:stream';
 import { existsSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import {
-  BASE_SPEC, SPEC_RANGES, applyTweaks, diffSpec, nudgeSpec, resolvePalette, resolveSpec, specSignature, validateSpec,
+  BASE_SPEC, HAIR_STYLES, SPEC_RANGES, applyTweaks, diffSpec, nudgeSpec, resolvePalette, resolveSpec, specSignature, validateSpec,
 } from '../src/data/specs/character.js';
 import { extractFeatures, specFromImage } from '../src/data/specs/fromImage.js';
 import { drawHeroFrame, heroFrameList } from '../src/world/pixel/heroFrames.js';
@@ -79,7 +79,7 @@ test('legacy characters keep their silhouettes through preset mapping', () => {
   assert.equal(xiaolong.outfit.top, 'vest');
   assert.equal(xiaolong.tool.kind, 'ring');
   const xiaoman = resolveSpec(CHARACTERS.xiaoman);
-  assert.equal(xiaoman.hair.style, 'ponytail-side');
+  assert.equal(xiaoman.hair.style, 'bob');
   assert.equal(xiaoman.outfit.top, 'apron');
   assert.equal(xiaoman.tool.kind, 'pitcher');
 });
@@ -136,7 +136,7 @@ test('validation surfaces the mistakes that resolveSpec swallows silently', () =
     'colors.haii', 'face.eyes', 'hair.style', 'outfit.pocket', 'theme', 'tool.kind', 'tool.metal',
   ]);
   assert.deepEqual(bad.warnings.map(item => item.path), ['hair.length']);
-  assert.equal(bad.errors.find(item => item.path === 'hair.style').allowed.length, 7);
+  assert.equal(bad.errors.find(item => item.path === 'hair.style').allowed.length, HAIR_STYLES.length);
   assert.equal(bad.spec.hair.style, BASE_SPEC.hair.style, 'a broken spec still resolves to something renderable');
 });
 

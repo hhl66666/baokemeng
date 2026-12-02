@@ -8,15 +8,15 @@
 
 export const SPEC_VERSION = 1;
 
-export const HAIR_STYLES = ['short', 'bob', 'ponytail-side', 'ponytail-high', 'twin-tails', 'long-loose', 'bun'];
+export const HAIR_STYLES = ['short', 'bob', 'ponytail-side', 'ponytail-high', 'twin-tails', 'long-loose', 'bun', 'curly-side'];
 export const HAIR_BANGS = ['side', 'straight', 'messy', 'parted', 'none'];
-export const HAIR_ACCESSORIES = ['none', 'leaf', 'ribbon', 'ring', 'flower', 'headband'];
+export const HAIR_ACCESSORIES = ['none', 'leaf', 'ribbon', 'ring', 'flower', 'headband', 'snowflake'];
 export const OUTFIT_TOPS = ['apron', 'shirt', 'vest', 'jacket', 'dress'];
 export const OUTFIT_LEGS = ['pants', 'skirt', 'shorts'];
 export const OUTFIT_SLEEVES = ['short', 'long'];
 export const OUTFIT_WAISTS = ['none', 'belt', 'ribbon', 'sash'];
 export const OUTFIT_EMBLEMS = ['none', 'badge', 'flower', 'star', 'buttons'];
-export const TOOL_KINDS = ['pitcher', 'ring', 'cup', 'tray', 'whisk', 'book', 'none'];
+export const TOOL_KINDS = ['pitcher', 'ring', 'cup', 'tray', 'whisk', 'book', 'shaker', 'brush', 'none'];
 export const FACE_EYES = ['round', 'narrow', 'happy', 'sharp'];
 export const FACE_MOUTHS = ['smile', 'neutral', 'open'];
 

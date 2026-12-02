@@ -90,6 +90,27 @@ function drawTool(p, x, y, spec, pal) {
       p.rect(x + 2, y + 6, 7, 5, metal);
       p.rect(x + 3, y + 7, 5, 3, '#f7edd1');
       break;
+    case 'shaker': {
+      // 双头摇壶：两只圆筒瓶身一高一低，瓶盖用配色滚边区分。
+      block(p, x, y + 2, 5, 9, metal);
+      block(p, x + 6, y, 5, 10, metal);
+      p.rect(x + 1, y + 1, 3, 2, pal.trim);
+      p.rect(x + 7, y - 1, 3, 2, pal.trim);
+      p.rect(x + 1, y + 3, 1, 7, '#ffffff', 0.5);
+      p.rect(x + 7, y + 1, 1, 8, '#ffffff', 0.5);
+      p.rect(x + 1, y + 9, 3, 1, pal.apron);
+      p.rect(x + 7, y + 8, 3, 1, pal.apron);
+      break;
+    }
+    case 'brush':
+      // 焦糖画笔：木柄 + 金箍 + 发光笔尖。
+      p.rect(x + 4, y + 4, 3, 8, '#7c4a26');
+      p.rect(x + 4, y + 11, 3, 1, '#5a3418');
+      p.rect(x + 3, y + 3, 5, 2, pal.gold);
+      p.ellipse(x + 5, y, 4, 3, '#f2a93c');
+      p.rect(x + 4, y - 1, 2, 1, '#ffe3a0');
+      p.rect(x + 8, y + 1, 1, 2, '#ffd27a');
+      break;
     case 'book':
       block(p, x + 1, y + 1, 10, 9, pal.trim);
       p.rect(x + 2, y + 2, 8, 7, '#f7edd1');
@@ -161,6 +182,12 @@ function drawAccessory(p, pal, spec, x, y, dy) {
       p.rect(x - 10, top + 1, 20, 2, pal.trim);
       p.rect(x - 10, top + 1, 20, 1, pal.gold, 0.5);
       break;
+    case 'snowflake':
+      p.rect(x, top + 1, 2, 7, '#eaf2ff');
+      p.rect(x - 3, top + 3, 8, 2, '#eaf2ff');
+      p.rect(x - 1, top + 2, 4, 4, '#bcd7f7', 0.9);
+      p.rect(x, top + 3, 2, 2, '#ffffff');
+      break;
     default:
       break;
   }
@@ -201,10 +228,18 @@ function drawHairBackFront(p, pal, spec, L, dy) {
   const length = spec.hair.length;
   const top = L.headTop + dy;
   if (style === 'ponytail-side') {
-    const x = L.headRight - 2, y = L.headBottom - 16 + dy, tail = 14 + length * 5;
+    const x = L.headRight + 1, y = L.headBottom - 16 + dy, tail = 14 + length * 5;
     block(p, x, y, 4 + spec.hair.volume, tail, pal.hair);
     p.rect(x + 2, y + tail - 3, 3, 3, pal.fringe);
     p.rect(x - 2, y + tail, 2, 5, pal.hair);
+  } else if (style === 'curly-side') {
+    // 卷马尾：用交错宽度的发团堆出波浪轮廓，比直条更像参考图的大卷。
+    const x = L.headRight + 1, y = L.headBottom - 14 + dy;
+    const tail = 10 + length * 4;
+    const curls = [[0, 0, 7, 5], [2, 4, 6, 5], [-1, 8, 7, 5], [1, 12, 6, tail], [3, 16, 4, Math.max(4, tail - 6)]];
+    for (const [ox, oy, width, height] of curls) block(p, x + ox, y + oy, width + spec.hair.volume, height, pal.hair);
+    p.rect(x + 4, y + 2, 3, 2, pal.highlight);
+    p.rect(x + 3, y + 9, 3, 2, pal.fringe);
   } else if (style === 'ponytail-high') {
     const x = L.cx - 5, y = top - 3, bundle = 9 + length * 3;
     block(p, x, y, 12, bundle, pal.hair);
@@ -362,9 +397,16 @@ function drawHairBackBack(p, pal, spec, L, dy) {
   const style = spec.hair.style, length = spec.hair.length;
   const top = L.headTop + dy;
   if (style === 'ponytail-side') {
-    block(p, L.headRight - 4, L.headBottom - 18 + dy, 6, 18 + length * 2, pal.hair);
+    block(p, L.headRight + 1, L.headBottom - 18 + dy, 6, 18 + length * 2, pal.hair);
     p.rect(L.headRight - 1, L.headBottom - 2 + dy, 4, 7, OUTLINE);
     p.rect(L.headRight, L.headBottom - 1 + dy, 2, 5, pal.fringe);
+  } else if (style === 'curly-side') {
+    const x = L.headRight + 1, y = L.headBottom - 18 + dy;
+    const tail = 8 + length * 4;
+    const curls = [[0, 0, 8, 6], [2, 5, 7, 6], [-1, 10, 8, 6], [2, 15, 6, tail]];
+    for (const [ox, oy, width, height] of curls) block(p, x + ox, y + oy, width + spec.hair.volume, height, pal.hair);
+    p.rect(x + 4, y + 2, 3, 2, pal.highlight);
+    p.rect(x + 3, y + 11, 3, 2, pal.fringe);
   } else if (style === 'ponytail-high') {
     block(p, L.cx - 4, top - 4, 10, 12 + length, pal.hair);
     p.rect(L.cx - 2, top - 4, 5, 3, pal.highlight);
@@ -444,6 +486,12 @@ function drawSide(p, pal, spec, L, { bob, phase, attack, blink }) {
   if (style === 'ponytail-side') {
     block(p, 8, headTop + 6, 10, 11 + length * 3, pal.hair);
     block(p, 7, headTop + 10, 4, 6 + length, pal.fringe);
+  } else if (style === 'curly-side') {
+    block(p, 11, headTop + 4, 8, 9 + length * 2, pal.hair);
+    block(p, 8, headTop + 10, 8, 9 + length * 2, pal.hair);
+    block(p, 10, headTop + 17, 6, 5 + length, pal.hair);
+    p.rect(13, headTop + 6, 3, 2, pal.highlight);
+    p.rect(9, headTop + 15, 3, 2, pal.fringe);
   } else if (style === 'ponytail-high') {
     block(p, 12, headTop - 3, 9, 11 + length, pal.hair);
     p.rect(14, headTop - 4, 5, 3, pal.highlight);

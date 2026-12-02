@@ -9,6 +9,8 @@ import { HeroAnimator } from '../src/world/animation.js';
 import { directionFor } from '../src/world/billboard.js';
 import { PixelLibrary } from '../src/world/pixel/library.js';
 import { HERO_CELL } from '../src/world/pixel/heroFrames.js';
+import { HERO_ART_CELL } from '../src/world/pixel/heroArt.js';
+import { HERO_SPRITE_CELL, HERO_SPRITE_COUNTS } from '../src/world/pixel/heroSprite.js';
 import { ENEMY_CELLS } from '../src/world/pixel/enemyFrames.js';
 import { buildTerrainTexture } from '../src/world/pixel/sheet.js';
 import { buildHeightmap, buildTerrain, greedyMesh } from '../src/world/terrain.js';
@@ -32,9 +34,41 @@ function overlay(a, b) {
   return a.u1 > b.u0 && b.u1 > a.u0 && a.v1 > b.v0 && b.v1 > a.v0;
 }
 
-test('hero atlas keeps frames inside the sheet with one-pixel gutters', () => {
+test('hero sprite atlases pack multi-frame pixel actions with nearest sampling', () => {
   const library = new PixelLibrary(document);
   const sheet = library.hero(CHARACTERS.xiaoman);
+  assert.equal(sheet.sprite, true);
+  assert.equal(sheet.art, undefined);
+  assert.equal(sheet.cellW, HERO_SPRITE_CELL.width);
+  assert.equal(sheet.cellH, HERO_SPRITE_CELL.height);
+  assert.deepEqual(sheet.counts, HERO_SPRITE_COUNTS);
+  assert.equal(sheet.frames.size, 54);
+  assert.equal(sheet.material.alphaTest, 0.5);
+  assert.equal(sheet.material.transparent, false);
+  assert.equal(sheet.material.side, THREE.DoubleSide);
+  assert.equal(sheet.texture.magFilter, THREE.NearestFilter);
+  assert.equal(sheet.texture.minFilter, THREE.NearestFilter);
+  assert.equal(sheet.texture.generateMipmaps, false);
+  const idle = sheet.frames.get('down:idle:0');
+  const walk = sheet.frames.get('down:walk:0');
+  assert.notDeepEqual(walk, idle);
+  // 正向下肢动作只有 4 帧，第 5、6 格留空；侧/背向为 6 帧。
+  assert.equal(sheet.frames.has('down:walk:4'), false);
+  assert.equal(sheet.frames.has('right:walk:5'), true);
+  assert.ok(Math.abs((walk.u1 - walk.u0) - (HERO_SPRITE_CELL.width - 1) / sheet.atlasW) < 1e-12);
+  const right = sheet.frames.get('right:walk:2');
+  const left = sheet.frames.get('left:walk:2');
+  assert.equal(left.u0, right.u1);
+  assert.equal(left.u1, right.u0);
+  assert.equal(left.v0, right.v0);
+  assert.equal(left.v1, right.v1);
+  library.dispose();
+});
+
+test('procedural fallback atlas keeps frames inside the sheet with one-pixel gutters', () => {
+  const library = new PixelLibrary(document);
+  const sheet = library.hero(CHARACTERS.xiaoman, SKINS.sunrise.colors);
+  assert.equal(sheet.art, undefined);
   assert.equal(sheet.cellW, HERO_CELL.width);
   assert.equal(sheet.cellH, HERO_CELL.height);
   assert.equal(sheet.frames.size, 40);
@@ -83,6 +117,9 @@ test('skin palettes create distinct atlas keys without duplicating equal ones', 
   const classic = library.hero(CHARACTERS.xiaoman, SKINS.classic.colors);
   const sunrise = library.hero(CHARACTERS.xiaoman, SKINS.sunrise.colors);
   const midnight = library.hero(CHARACTERS.xiaoman, SKINS.midnight.colors);
+  assert.equal(classic.sprite, true);
+  assert.equal(sunrise.sprite, undefined);
+  assert.equal(sunrise.art, undefined);
   assert.notEqual(classic.key, sunrise.key);
   assert.notEqual(sunrise.key, midnight.key);
   assert.equal(library.hero(CHARACTERS.xiaoman, { ...SKINS.classic.colors }), classic);
@@ -112,22 +149,25 @@ test('billboard turns its plane toward the camera and picks direction buckets', 
   unit.setPose('walk', 2);
   unit.faceCamera(1.1);
   const after = [...unit.plane.geometry.getAttribute('uv').array];
+  // 多帧图集切换动作对应不同格子；同方向内改帧也会换 UV。
   assert.notDeepEqual(after, before);
   assert.equal(unit.action, 'walk');
   assert.equal(unit.frameIndex, 2);
 
   unit.setPose('idle', 0);
-  unit.faceCamera(1.1);
-  const idleUv = [...unit.plane.geometry.getAttribute('uv').array];
-  assert.notDeepEqual(idleUv, after);
+  unit.faceCamera(hero.rotation.y - Math.PI / 2);
+  assert.equal(unit.direction, 'right');
+  assert.notDeepEqual([...unit.plane.geometry.getAttribute('uv').array], before);
+  assert.notDeepEqual([...unit.plane.geometry.getAttribute('uv').array], after);
   hero.userData.dispose();
 });
 
-test('hero uses the requested character name and a shared pixel material', () => {
+test('hero uses the requested character name and a shared art material', () => {
   const library = new PixelLibrary(document);
   const hero = createHero(CHARACTERS.xiaolong, CHARACTERS.xiaolong.colors, { library });
   assert.equal(hero.name, 'xiaolong');
-  assert.equal(hero.userData.sheet.cellW, HERO_CELL.width);
+  assert.equal(hero.userData.sheet.art, true);
+  assert.equal(hero.userData.sheet.cellW, HERO_ART_CELL.width);
   assert.equal(hero.userData.billboard.plane.material, hero.userData.sheet.material);
   assert.equal(hero.userData.shadow.material.transparent, true);
   assert.equal(hero.userData.shadow.material.depthWrite, false);

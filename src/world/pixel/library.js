@@ -3,6 +3,13 @@ import { heroFrameList, drawHeroFrame, HERO_CELL } from './heroFrames.js';
 import { enemyFrameList, drawEnemyFrame, enemyCells } from './enemyFrames.js';
 import { hashPalette } from './paint.js';
 import { resolveSpec, specSignature } from '../../data/specs/character.js';
+import { hasHeroArt, buildHeroArtSheet } from './heroArt.js';
+import { hasHeroSprite, buildHeroSpriteSheet } from './heroSprite.js';
+
+function samePalette(a, b) {
+  const keys = Object.keys(a);
+  return keys.length === Object.keys(b).length && keys.every(key => a[key] === b[key]);
+}
 
 /**
  * 一个 WorldView 持有一份像素库；相同皮肤/怪物类型只生成一次图集。
@@ -20,7 +27,16 @@ export class PixelLibrary {
     return this.sheets.get(key);
   }
 
-  hero(character, colors = character.colors) {
+  hero(character, colors = character.colors, { art = true } = {}) {
+    const baked = art && hasHeroSprite(character.id) && samePalette(colors, character.colors);
+    // 动作图集只覆盖角色原始配色；皮肤换色、工坊编辑态与自建角色继续走程序化像素图集。
+    if (baked) {
+      return this.get(`hero-sprite:${character.id}`, () => buildHeroSpriteSheet({ doc: this.doc, id: character.id }));
+    }
+    // 尚未制作动作图集的角色暂时保留高清立绘。
+    if (art && hasHeroArt(character.id) && samePalette(colors, character.colors)) {
+      return this.get(`hero-art:${character.id}`, () => buildHeroArtSheet({ doc: this.doc, id: character.id }));
+    }
     // 同一 id 可能来自不同 spec（工坊生成的造型），缓存键必须带上 spec 指纹。
     const spec = resolveSpec({ ...character, colors: { ...character.colors, ...colors } });
     const key = `hero:${character.id}:${hashPalette(colors)}:${specSignature(spec)}`;

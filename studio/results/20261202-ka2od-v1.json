@@ -1,0 +1,70 @@
+{
+  "taskId": "20261202-ka2od",
+  "version": 1,
+  "at": "2026-12-02T14:50:13.619Z",
+  "author": "agent",
+  "summary": "温暖棕橙配色的风味创作师：卷马尾 + 丝带、围裙双排扣 + 花朵徽章、短袖、焦糖画笔；起始技能 焦糖轨迹（caramel）。",
+  "spec": {
+    "version": 1,
+    "id": "xiaobei",
+    "name": "小焙",
+    "title": "风味创作师",
+    "startingSkill": "caramel",
+    "theme": "classic",
+    "colors": {
+      "skin": "#f7d7b8",
+      "hair": "#7d4f2f",
+      "fringe": "#9a663c",
+      "highlight": "#f0cf8e",
+      "shirt": "#f8ecd4",
+      "pants": "#6b4124",
+      "apron": "#a96a2e",
+      "pocket": "#f1ddb1",
+      "shoes": "#4f2f1a",
+      "trim": "#e2b45f",
+      "gold": "#e8bf57",
+      "black": "#33241a",
+      "iris": "#b06a24",
+      "pupil": "#6e3f12",
+      "brow": "#6f4526",
+      "blush": "#f0a58a",
+      "mouth": "#a3553f"
+    },
+    "hair": {
+      "style": "curly-side",
+      "bangs": "side",
+      "length": 3,
+      "volume": 1,
+      "accessory": "ribbon"
+    },
+    "outfit": {
+      "top": "apron",
+      "legs": "pants",
+      "sleeves": "short",
+      "hem": 2,
+      "waist": "ribbon",
+      "emblem": "flower",
+      "pocket": true
+    },
+    "tool": {
+      "kind": "brush",
+      "metal": null
+    },
+    "body": {
+      "head": 0,
+      "torso": 0,
+      "shoulder": 0,
+      "legs": 0
+    },
+    "face": {
+      "eyes": "round",
+      "brows": "thin",
+      "blush": 1,
+      "mouth": "open"
+    },
+    "fx": {
+      "sparkle": true
+    }
+  },
+  "diff": []
+}

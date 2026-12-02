@@ -85,7 +85,7 @@ export class StudioStage {
       this.hero.userData.dispose?.();
     }
     const character = { id: spec.id, name: spec.name, colors: spec.colors, spec };
-    this.hero = createHero(character, spec.colors, { doc: this.doc, library: this.pixel });
+    this.hero = createHero(character, spec.colors, { doc: this.doc, library: this.pixel, art: false });
     this.hero.position.set(0, 0.03, 0);
     this.scene.add(this.hero);
     this.animator = new HeroAnimator(this.hero);

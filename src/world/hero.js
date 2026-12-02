@@ -6,15 +6,15 @@ import { createBillboard } from './billboard.js';
  * 主角是 2.5D Billboard：根节点保留朝向，精灵平面每帧绕 Y 轴转向相机。
  * 图集由代码生成，皮肤换色只影响图集键，不新增纹理格式。
  */
-export function createHero(character = DEFAULT_CHARACTER, colors = character.colors, { doc = document, library } = {}) {
+export function createHero(character = DEFAULT_CHARACTER, colors = character.colors, { doc = document, library, art = true } = {}) {
   const pixels = library ?? new PixelLibrary(doc);
-  const sheet = pixels.hero(character, colors);
+  const sheet = pixels.hero(character, colors, { art });
   const unit = createBillboard({
     sheet,
-    height: 2.1,
+    height: 2.25,
     shadow: pixels.shadow(),
-    shadowWidth: 1.05,
-    shadowDepth: 0.6,
+    shadowWidth: 1.0,
+    shadowDepth: 0.42,
   });
   const root = unit.root;
   root.name = character.id;

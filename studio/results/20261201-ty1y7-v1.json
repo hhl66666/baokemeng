@@ -1,0 +1,196 @@
+{
+  "taskId": "20261201-ty1y7",
+  "version": 1,
+  "at": "2026-12-02T14:48:35.690Z",
+  "author": "agent",
+  "summary": "按参考图生成：蓝发侧马尾 + 雪花发饰 + 白衬衫蓝围裙 + 双头摇壶",
+  "spec": {
+    "version": 1,
+    "id": "xiaoshuang",
+    "name": "小霜",
+    "title": "冰饮调配师",
+    "startingSkill": "ice",
+    "theme": "classic",
+    "colors": {
+      "skin": "#f9dcd0",
+      "hair": "#a7bbea",
+      "fringe": "#bccdf5",
+      "highlight": "#eef4ff",
+      "shirt": "#f4f7ff",
+      "pants": "#e8eefb",
+      "apron": "#4d6bc0",
+      "pocket": "#dfe8fa",
+      "shoes": "#2e3f6e",
+      "trim": "#eef3ff",
+      "gold": "#dfe8fa",
+      "black": "#1f2b4a",
+      "iris": "#3f79d8",
+      "pupil": "#1e3f88",
+      "brow": "#6c7fae",
+      "blush": "#f3b2b8",
+      "mouth": "#a35a68"
+    },
+    "hair": {
+      "style": "ponytail-side",
+      "bangs": "straight",
+      "length": 3,
+      "volume": 2,
+      "accessory": "snowflake"
+    },
+    "outfit": {
+      "top": "apron",
+      "legs": "pants",
+      "sleeves": "short",
+      "hem": 2,
+      "waist": "none",
+      "emblem": "buttons",
+      "pocket": true
+    },
+    "tool": {
+      "kind": "shaker",
+      "metal": "#cfd9ea"
+    },
+    "body": {
+      "head": 0,
+      "torso": 0,
+      "shoulder": 0,
+      "legs": 0
+    },
+    "face": {
+      "eyes": "round",
+      "brows": "thin",
+      "blush": 1,
+      "mouth": "smile"
+    },
+    "fx": {
+      "sparkle": true
+    }
+  },
+  "diff": [
+    {
+      "path": "startingSkill",
+      "from": "foam",
+      "to": "ice"
+    },
+    {
+      "path": "hair.bangs",
+      "from": "side",
+      "to": "straight"
+    },
+    {
+      "path": "hair.volume",
+      "from": 0,
+      "to": 2
+    },
+    {
+      "path": "hair.accessory",
+      "from": "leaf",
+      "to": "snowflake"
+    },
+    {
+      "path": "outfit.sleeves",
+      "from": "long",
+      "to": "short"
+    },
+    {
+      "path": "outfit.hem",
+      "from": 0,
+      "to": 2
+    },
+    {
+      "path": "tool.kind",
+      "from": "pitcher",
+      "to": "shaker"
+    },
+    {
+      "path": "tool.metal",
+      "from": null,
+      "to": "#cfd9ea"
+    },
+    {
+      "path": "colors.skin",
+      "from": null,
+      "to": "#f9dcd0"
+    },
+    {
+      "path": "colors.hair",
+      "from": null,
+      "to": "#a7bbea"
+    },
+    {
+      "path": "colors.fringe",
+      "from": null,
+      "to": "#bccdf5"
+    },
+    {
+      "path": "colors.highlight",
+      "from": null,
+      "to": "#eef4ff"
+    },
+    {
+      "path": "colors.shirt",
+      "from": null,
+      "to": "#f4f7ff"
+    },
+    {
+      "path": "colors.pants",
+      "from": null,
+      "to": "#e8eefb"
+    },
+    {
+      "path": "colors.apron",
+      "from": null,
+      "to": "#4d6bc0"
+    },
+    {
+      "path": "colors.pocket",
+      "from": null,
+      "to": "#dfe8fa"
+    },
+    {
+      "path": "colors.shoes",
+      "from": null,
+      "to": "#2e3f6e"
+    },
+    {
+      "path": "colors.trim",
+      "from": null,
+      "to": "#eef3ff"
+    },
+    {
+      "path": "colors.gold",
+      "from": null,
+      "to": "#dfe8fa"
+    },
+    {
+      "path": "colors.black",
+      "from": null,
+      "to": "#1f2b4a"
+    },
+    {
+      "path": "colors.iris",
+      "from": null,
+      "to": "#3f79d8"
+    },
+    {
+      "path": "colors.pupil",
+      "from": null,
+      "to": "#1e3f88"
+    },
+    {
+      "path": "colors.brow",
+      "from": null,
+      "to": "#6c7fae"
+    },
+    {
+      "path": "colors.blush",
+      "from": null,
+      "to": "#f3b2b8"
+    },
+    {
+      "path": "colors.mouth",
+      "from": null,
+      "to": "#a35a68"
+    }
+  ]
+}

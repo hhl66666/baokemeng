@@ -1,10 +1,12 @@
 import { SKILLS, PASSIVES, EVOLUTIONS, RULES, REWARDS } from '../config.js';
+import { CHARACTERS, DEFAULT_CHARACTER } from '../data/characters.js';
 
 /** 候选池只返回当前可生效的升级；界面不参与资格判断。 */
 export function legalChoices(run) {
   const choices = [];
+  const startingSkill = (CHARACTERS[run.characterId] ?? DEFAULT_CHARACTER).startingSkill;
   for (const [id, skill] of Object.entries(SKILLS)) {
-    if ((id === 'foam' || run.skillPool.includes(id)) &&
+    if ((id === startingSkill || run.skillPool.includes(id)) &&
         (run.skills[id] ?? 0) < RULES.maxSkillLevel && (run.skills[id] || Object.keys(run.skills).length < run.skillLimit)) {
       choices.push({ id, type: 'skill', name: skill.name, description: skill.description, level: (run.skills[id] ?? 0) + 1 });
     }

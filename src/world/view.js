@@ -79,7 +79,7 @@ export class WorldView {
       this.scene.remove(this.hero);
       this.hero.userData.dispose?.();
       const colors = characterId === DEFAULT_CHARACTER.id ? skin.colors : character.colors;
-      this.hero = createHero({ ...character, colors }, colors, { doc: this.doc, library: this.pixel });
+      this.hero = createHero(character, colors, { doc: this.doc, library: this.pixel });
       this.scene.add(this.hero);
       this.animator = new HeroAnimator(this.hero);
       this.skinId = skinId;
@@ -108,6 +108,13 @@ export class WorldView {
       if (this.hero.userData.shadow) this.hero.userData.shadow.visible = true;
       this.arena.visible = true;
       this.resize();
+    }
+    const sheet = this.hero.userData.sheet;
+    if (sheet?.ready && !sheet.loaded) {
+      // 图集异步解码完成后重绘一次静态预览，首次选中角色时不会留下空白。
+      sheet.ready(() => {
+        if (this.hero.userData.sheet === sheet) this.preview(canvas, mapId, skinId, characterId);
+      });
     }
   }
   resize() {

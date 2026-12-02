@@ -1,30 +1,48 @@
 {
   "id": "20261201-0796i",
   "version": 1,
-  "title": "未命名伙伴",
+  "title": "小满 · 奶泡咖啡师",
   "mapId": "morning",
   "createdAt": "2026-12-01T03:42:08.532Z",
-  "updatedAt": "2026-12-01T03:42:08.532Z",
-  "image": null,
+  "updatedAt": "2026-12-02T14:50:13.618Z",
+  "image": "studio/uploads/20261201-0796i.png",
   "spec": {
     "version": 1,
-    "id": "studio-draft",
-    "name": "未命名伙伴",
-    "title": "",
+    "id": "xiaoman",
+    "name": "小满",
+    "title": "奶泡咖啡师",
     "startingSkill": "foam",
     "theme": "classic",
-    "colors": {},
+    "colors": {
+      "skin": "#f6d3b8",
+      "hair": "#6b4534",
+      "fringe": "#7a5138",
+      "highlight": "#f2e6c8",
+      "shirt": "#f7ecd9",
+      "pants": "#2f4a3e",
+      "apron": "#2e6b4a",
+      "pocket": "#6f9a77",
+      "shoes": "#8a5a38",
+      "trim": "#f2e6cf",
+      "gold": "#d8a84e",
+      "black": "#3a2a20",
+      "iris": "#a97436",
+      "pupil": "#4a3018",
+      "brow": "#6a4630",
+      "blush": "#f0ab96",
+      "mouth": "#a05c50"
+    },
     "hair": {
-      "style": "ponytail-side",
-      "bangs": "side",
-      "length": 3,
-      "volume": 0,
+      "style": "bob",
+      "bangs": "messy",
+      "length": 1,
+      "volume": 2,
       "accessory": "leaf"
     },
     "outfit": {
       "top": "apron",
       "legs": "pants",
-      "sleeves": "long",
+      "sleeves": "short",
       "hem": 0,
       "waist": "none",
       "emblem": "buttons",
@@ -32,7 +50,7 @@
     },
     "tool": {
       "kind": "pitcher",
-      "metal": null
+      "metal": "#efe8d8"
     },
     "body": {
       "head": 0,
@@ -50,6 +68,169 @@
       "sparkle": true
     }
   },
-  "notes": [],
-  "status": "draft"
+  "notes": [
+    {
+      "at": "2026-12-02T14:39:16.939Z",
+      "text": "上传参考图《de7e4bf7-a634-4582-a1e7-bc04b29cec9a.png》，请按图校正发型、服装与配色",
+      "spec": {
+        "version": 1,
+        "id": "studio-draft",
+        "name": "未命名伙伴",
+        "title": "",
+        "startingSkill": "foam",
+        "theme": "classic",
+        "colors": {
+          "skin": "#f8efe0",
+          "hair": "#653c34",
+          "shirt": "#fdf8ef",
+          "pants": "#f8efe0",
+          "apron": "#f8efe0"
+        },
+        "hair": {
+          "style": "ponytail-side",
+          "bangs": "side",
+          "length": 1,
+          "volume": 0,
+          "accessory": "leaf"
+        },
+        "outfit": {
+          "top": "apron",
+          "legs": "pants",
+          "sleeves": "long",
+          "hem": 2,
+          "waist": "none",
+          "emblem": "buttons",
+          "pocket": true
+        },
+        "tool": {
+          "kind": "pitcher",
+          "metal": null
+        },
+        "body": {
+          "head": 0,
+          "torso": 0,
+          "shoulder": 0,
+          "legs": 4
+        },
+        "face": {
+          "eyes": "round",
+          "brows": "thin",
+          "blush": 2,
+          "mouth": "smile"
+        },
+        "fx": {
+          "sparkle": true
+        }
+      }
+    },
+    {
+      "at": "2026-12-02T14:40:19.537Z",
+      "text": "上传参考图《xiaom.png》，请按图校正发型、服装与配色",
+      "spec": {
+        "version": 1,
+        "id": "studio-draft",
+        "name": "未命名伙伴",
+        "title": "",
+        "startingSkill": "foam",
+        "theme": "classic",
+        "colors": {
+          "skin": "#d4cec7",
+          "hair": "#9e5747",
+          "shirt": "#fdf8f0",
+          "pants": "#f5ca9c",
+          "apron": "#f5ca9c"
+        },
+        "hair": {
+          "style": "ponytail-side",
+          "bangs": "side",
+          "length": 1,
+          "volume": 0,
+          "accessory": "leaf"
+        },
+        "outfit": {
+          "top": "apron",
+          "legs": "pants",
+          "sleeves": "long",
+          "hem": 2,
+          "waist": "none",
+          "emblem": "buttons",
+          "pocket": true
+        },
+        "tool": {
+          "kind": "pitcher",
+          "metal": null
+        },
+        "body": {
+          "head": 0,
+          "torso": 0,
+          "shoulder": 0,
+          "legs": 4
+        },
+        "face": {
+          "eyes": "round",
+          "brows": "thin",
+          "blush": 2,
+          "mouth": "smile"
+        },
+        "fx": {
+          "sparkle": true
+        }
+      }
+    },
+    {
+      "at": "2026-12-02T14:40:48.304Z",
+      "text": "根据上面的图片生成",
+      "spec": {
+        "version": 1,
+        "id": "studio-draft",
+        "name": "xiaom",
+        "title": "",
+        "startingSkill": "foam",
+        "theme": "classic",
+        "colors": {
+          "skin": "#d4cec7",
+          "hair": "#9e5747",
+          "shirt": "#fdf8f0",
+          "pants": "#f5ca9c",
+          "apron": "#f5ca9c"
+        },
+        "hair": {
+          "style": "ponytail-side",
+          "bangs": "side",
+          "length": 1,
+          "volume": 0,
+          "accessory": "leaf"
+        },
+        "outfit": {
+          "top": "apron",
+          "legs": "pants",
+          "sleeves": "long",
+          "hem": 2,
+          "waist": "none",
+          "emblem": "buttons",
+          "pocket": true
+        },
+        "tool": {
+          "kind": "pitcher",
+          "metal": null
+        },
+        "body": {
+          "head": 0,
+          "torso": 0,
+          "shoulder": 0,
+          "legs": 4
+        },
+        "face": {
+          "eyes": "round",
+          "brows": "thin",
+          "blush": 2,
+          "mouth": "smile"
+        },
+        "fx": {
+          "sparkle": true
+        }
+      }
+    }
+  ],
+  "status": "ready"
 }
